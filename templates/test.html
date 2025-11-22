@@ -44,37 +44,28 @@
             </div>
         </div>
 
-        <!-- Penguin Progress -->
-        <div class="penguin-progress">
-            <div class="penguin-small" id="penguin-avatar">
-                <div class="penguin">
-                    <div class="penguin-body">
-                        <div class="penguin-head">
-                            <div class="penguin-face">
-                                <div class="eye left-eye"><div class="pupil"></div></div>
-                                <div class="eye right-eye"><div class="pupil"></div></div>
-                                <div class="beak"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+        <!-- Power Collection Display -->
+        <div class="power-collection">
+            <div class="collected-powers" id="collected-powers">
+                <div class="power-slot empty">📚</div>
+                <div class="power-slot empty">🧮</div>
+                <div class="power-slot empty">🎨</div>
+                <div class="power-slot empty">🎵</div>
+                <div class="power-slot empty">⚽</div>
+                <div class="power-slot empty">👥</div>
+                <div class="power-slot empty">🧘</div>
+                <div class="power-slot empty">🌿</div>
             </div>
-            <div class="power-badge" id="power-badge">
-                <span class="badge-icon">✨</span>
-            </div>
-            <p class="penguin-message" id="penguin-message">Hiusi is ready for adventure!</p>
+            <p class="power-message" id="power-message">Collect all 8 superpowers! ✨</p>
         </div>
 
-        <!-- Questions Container -->
-        <div class="questions-wrapper">
+        <!-- Questions Container - Scroll to top on each test -->
+        <div class="questions-wrapper" id="questions-wrapper">
             <div id="questions-container"></div>
         </div>
 
         <!-- Navigation -->
         <div class="test-navigation">
-            <button class="btn-secondary" id="btn-prev" style="display: none;">
-                <span>← Previous</span>
-            </button>
             <button class="btn-primary" id="btn-next" style="display: none;">
                 <span>Next Challenge</span>
                 <span class="btn-icon">→</span>
@@ -84,21 +75,14 @@
 
     <!-- Loading Overlay -->
     <div class="loading-overlay" id="loading-overlay">
-        <div class="loading-penguin">
-            <div class="penguin">
-                <div class="penguin-body">
-                    <div class="penguin-head">
-                        <div class="penguin-face">
-                            <div class="eye left-eye"><div class="pupil"></div></div>
-                            <div class="eye right-eye"><div class="pupil"></div></div>
-                            <div class="beak"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p class="loading-text">Preparing next challenge...</p>
         </div>
-        <p class="loading-text">Preparing next challenge...</p>
     </div>
+
+    <!-- Audio Player (hidden) -->
+    <audio id="audio-player" style="display: none;"></audio>
 
     <script src="{{ url_for('static', filename='js/test.js') }}"></script>
 </body>

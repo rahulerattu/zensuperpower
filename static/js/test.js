@@ -1,4 +1,4 @@
-// Test Page Logic and Animations
+// Test Page Logic and Animations with Scroll Fix
 const TEST_SEQUENCE = ['linguistic', 'logical', 'spatial', 'musical', 'kinesthetic', 'interpersonal', 'intrapersonal', 'naturalistic'];
 
 let currentTestIndex = 0;
@@ -6,6 +6,8 @@ let currentTestData = null;
 let currentAnswers = [];
 let timerInterval = null;
 let timeRemaining = 60;
+let tapCount = 0;
+let tapTestActive = false;
 
 // Initialize on page load
 document.addEventListener('DOMContentLoaded', function() {
@@ -31,30 +33,21 @@ function initializeAnimations() {
         ease: 'power2.out'
     }, '-=0.4');
     
-    tl.from('.penguin-progress', {
+    tl.from('.power-collection', {
         scale: 0,
         opacity: 0,
         duration: 0.8,
         ease: 'back.out(2)'
     }, '-=0.3');
     
-    // Penguin bounce animation
-    gsap.to('#penguin-avatar', {
-        y: -10,
-        duration: 1.5,
-        ease: 'sine.inOut',
-        yoyo: true,
-        repeat: -1
-    });
-    
-    // Power badge sparkle
-    gsap.to('.power-badge', {
-        scale: 1.1,
-        rotation: 180,
-        duration: 2,
-        ease: 'sine.inOut',
-        yoyo: true,
-        repeat: -1
+    // Animate power slots
+    gsap.from('.power-slot', {
+        scale: 0,
+        opacity: 0,
+        duration: 0.5,
+        stagger: 0.1,
+        ease: 'back.out(2)',
+        delay: 0.5
     });
 }
 
@@ -63,6 +56,9 @@ async function loadCurrentTest() {
         await finishAllTests();
         return;
     }
+    
+    // CRITICAL: Scroll to top of questions wrapper
+    scrollToTop();
     
     const testType = TEST_SEQUENCE[currentTestIndex];
     
@@ -73,6 +69,21 @@ async function loadCurrentTest() {
         displayTest(currentTestData, testType);
     } catch (error) {
         console.error('Error loading test:', error);
+    }
+}
+
+// SCROLL TO TOP FIX
+function scrollToTop() {
+    // Scroll page to top
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+    
+    // Also scroll questions container to top
+    const questionsWrapper = document.getElementById('questions-wrapper');
+    if (questionsWrapper) {
+        questionsWrapper.scrollTop = 0;
     }
 }
 
@@ -94,21 +105,21 @@ function displayTest(testData, testType) {
         ease: 'power2.out'
     });
     
-    // Update power badge
-    document.getElementById('power-badge').querySelector('.badge-icon').textContent = testData.icon;
+    // Update collected powers
+    updateCollectedPowers();
     
-    // Update penguin message
+    // Update power message
     const messages = [
-        'Hiusi is gaining power! ✨',
-        'Amazing progress! 🌟',
-        'You\'re doing great! 💪',
-        'Keep it up! 🚀',
-        'Superb! ⭐',
-        'Brilliant! 🎯',
-        'Fantastic! 🎉',
-        'Almost there! 🏆'
+        'Let\'s discover your first power! ✨',
+        'Great start! Keep going! 🌟',
+        'You\'re doing amazing! 💪',
+        'Halfway there! 🚀',
+        'Superb progress! ⭐',
+        'Almost done! 🎯',
+        'You\'re a star! 🎉',
+        'Final challenge! 🏆'
     ];
-    document.getElementById('penguin-message').textContent = messages[currentTestIndex];
+    document.getElementById('power-message').textContent = messages[currentTestIndex];
     
     // Display questions
     currentAnswers = [];
@@ -136,6 +147,9 @@ function displayTest(testData, testType) {
     
     // Start timer
     startTimer(testData.timer);
+    
+    // Scroll to top after rendering
+    setTimeout(scrollToTop, 100);
 }
 
 function createQuestionCard(question, index) {
@@ -150,23 +164,99 @@ function createQuestionCard(question, index) {
     questionText.className = 'question-text';
     questionText.textContent = question.question;
     
-    const optionsGrid = document.createElement('div');
-    optionsGrid.className = 'options-grid';
-    
-    question.options.forEach((option, optIndex) => {
-        const optionBtn = document.createElement('button');
-        optionBtn.className = 'option-btn';
-        optionBtn.textContent = option;
-        optionBtn.onclick = () => selectOption(index, optIndex, optionBtn);
-        
-        optionsGrid.appendChild(optionBtn);
-    });
-    
     card.appendChild(questionNumber);
     card.appendChild(questionText);
-    card.appendChild(optionsGrid);
+    
+    // Handle different question types
+    if (question.interactive && question.test_type === 'tapping') {
+        const tapArea = createTapTest(index);
+        card.appendChild(tapArea);
+    } else {
+        const optionsGrid = document.createElement('div');
+        optionsGrid.className = 'options-grid';
+        
+        question.options.forEach((option, optIndex) => {
+            const optionBtn = document.createElement('button');
+            optionBtn.className = 'option-btn';
+            optionBtn.textContent = option;
+            optionBtn.onclick = () => selectOption(index, optIndex, optionBtn);
+            
+            optionsGrid.appendChild(optionBtn);
+        });
+        
+        card.appendChild(optionsGrid);
+    }
+    
+    // Add hint if available
+    if (question.hint) {
+        const hint = document.createElement('div');
+        hint.className = 'question-hint';
+        hint.textContent = `💡 Hint: ${question.hint}`;
+        card.appendChild(hint);
+    }
     
     return card;
+}
+
+function createTapTest(questionIndex) {
+    const tapArea = document.createElement('div');
+    tapArea.className = 'tap-test-area';
+    tapArea.innerHTML = `
+        <div>Click/Tap as fast as you can!</div>
+        <div class="tap-counter" id="tap-counter-${questionIndex}">0</div>
+        <div style="font-size: 0.5em; margin-top: 10px;">5 seconds</div>
+    `;
+    
+    let localTapCount = 0;
+    let testStarted = false;
+    let testTimeout;
+    
+    tapArea.onclick = () => {
+        if (!testStarted) {
+            testStarted = true;
+            localTapCount = 0;
+            
+            // Start 5-second test
+            const startTime = Date.now();
+            const interval = setInterval(() => {
+                const elapsed = Date.now() - startTime;
+                const remaining = Math.max(0, 5 - Math.floor(elapsed / 1000));
+                tapArea.querySelector('div:last-child').textContent = `${remaining} seconds`;
+            }, 100);
+            
+            testTimeout = setTimeout(() => {
+                clearInterval(interval);
+                tapTestActive = false;
+                tapArea.style.cursor = 'not-allowed';
+                tapArea.style.opacity = '0.7';
+                
+                // Score based on taps (20+ = best, 15-19 = good, 10-14 = average, <10 = needs practice)
+                const score = localTapCount >= 20 ? 0 : localTapCount >= 15 ? 1 : localTapCount >= 10 ? 2 : 3;
+                currentAnswers[questionIndex] = score;
+                
+                tapArea.innerHTML = `
+                    <div>✅ Complete!</div>
+                    <div class="tap-counter">${localTapCount} taps</div>
+                    <div style="font-size: 0.5em; margin-top: 10px;">${localTapCount >= 20 ? 'Excellent!' : localTapCount >= 15 ? 'Great!' : localTapCount >= 10 ? 'Good!' : 'Keep practicing!'}</div>
+                `;
+            }, 5000);
+        }
+        
+        if (testStarted && Date.now() - startTime < 5000) {
+            localTapCount++;
+            document.getElementById(`tap-counter-${questionIndex}`).textContent = localTapCount;
+            
+            // Visual feedback
+            gsap.to(tapArea, {
+                scale: 0.95,
+                duration: 0.1,
+                yoyo: true,
+                repeat: 1
+            });
+        }
+    };
+    
+    return tapArea;
 }
 
 function selectOption(questionIndex, optionIndex, button) {
@@ -188,7 +278,8 @@ function selectOption(questionIndex, optionIndex, button) {
     });
     
     // Check if all questions answered
-    if (currentAnswers.filter(a => a !== undefined).length === currentTestData.questions.length) {
+    const allAnswered = currentAnswers.filter(a => a !== undefined).length === currentTestData.questions.length;
+    if (allAnswered) {
         const nextBtn = document.getElementById('btn-next');
         gsap.to(nextBtn, {
             scale: 1.05,
@@ -207,6 +298,8 @@ function startTimer(seconds) {
     
     timerText.textContent = timeRemaining;
     timerCircle.style.strokeDashoffset = 0;
+    timerText.classList.remove('warning');
+    timerCircle.classList.remove('warning');
     
     clearInterval(timerInterval);
     timerInterval = setInterval(() => {
@@ -238,8 +331,25 @@ function startTimer(seconds) {
     }, 1000);
 }
 
+function updateCollectedPowers() {
+    const powerSlots = document.querySelectorAll('.power-slot');
+    powerSlots.forEach((slot, index) => {
+        if (index < currentTestIndex) {
+            slot.classList.remove('empty');
+            slot.classList.add('collected');
+        }
+    });
+}
+
 async function submitCurrentTest() {
     clearInterval(timerInterval);
+    
+    // Fill in missing answers with -1 (unanswered)
+    for (let i = 0; i < currentTestData.questions.length; i++) {
+        if (currentAnswers[i] === undefined) {
+            currentAnswers[i] = -1;
+        }
+    }
     
     // Show loading overlay
     showLoadingOverlay();
@@ -268,8 +378,8 @@ async function submitCurrentTest() {
         
         setTimeout(() => {
             hideLoadingOverlay();
-            loadCurrentTest();
-        }, 2000);
+            loadCurrentTest(); // This will auto-scroll to top
+        }, 1500);
         
     } catch (error) {
         console.error('Error submitting test:', error);
@@ -280,39 +390,29 @@ async function submitCurrentTest() {
 function showFeedback(score, maxScore) {
     return new Promise(resolve => {
         const percentage = (score / maxScore) * 100;
-        const message = percentage >= 66 ? '🌟 Excellent!' : 
-                       percentage >= 33 ? '👍 Good Job!' : 
-                       '💪 Keep Learning!';
+        const message = percentage >= 75 ? '🌟 Excellent!' : 
+                       percentage >= 50 ? '👍 Great Job!' : 
+                       percentage >= 25 ? '💪 Good Effort!' :
+                       '🎯 Keep Learning!';
         
-        // Animate penguin celebration
-        gsap.to('#penguin-avatar', {
-            scale: 1.3,
-            rotation: 360,
-            duration: 1,
-            ease: 'back.out(2)',
-            onComplete: () => {
-                gsap.to('#penguin-avatar', {
-                    scale: 1,
-                    rotation: 0,
-                    duration: 0.5
-                });
-            }
-        });
-        
-        // Show score
+        // Show score popup
         const scoreEl = document.createElement('div');
         scoreEl.style.cssText = `
             position: fixed;
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            font-size: 3em;
-            font-weight: bold;
-            color: white;
-            text-shadow: 0 4px 20px rgba(0,0,0,0.5);
-            z-index: 1000;
+            background: white;
+            padding: 40px 60px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            z-index: 1001;
+            text-align: center;
         `;
-        scoreEl.textContent = message;
+        scoreEl.innerHTML = `
+            <div style="font-size: 3em; margin-bottom: 10px;">${message}</div>
+            <div style="font-size: 2em; color: #667eea; font-weight: bold;">${score}/${maxScore}</div>
+        `;
         document.body.appendChild(scoreEl);
         
         gsap.from(scoreEl, {
@@ -339,14 +439,6 @@ function showFeedback(score, maxScore) {
 function showLoadingOverlay() {
     const overlay = document.getElementById('loading-overlay');
     overlay.classList.add('active');
-    
-    gsap.to('.loading-penguin', {
-        y: -20,
-        duration: 0.8,
-        ease: 'sine.inOut',
-        yoyo: true,
-        repeat: -1
-    });
 }
 
 function hideLoadingOverlay() {
