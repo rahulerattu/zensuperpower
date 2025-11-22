@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zen - Know Your Superpower in 10 Minutes</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+    <div class="stars-bg"></div>
+    
+    <div class="container">
+        <div class="welcome-screen">
+            <!-- Animated Title -->
+            <div class="title-container">
+                <h1 class="main-title">
+                    <span class="title-word">Zen</span>
+                </h1>
+                <p class="subtitle">Know Your Superpower in 10 Minutes</p>
+            </div>
+
+            <!-- Animated Penguin Hiusi -->
+            <div class="penguin-hero">
+                <div class="penguin-container">
+                    <div class="penguin">
+                        <div class="penguin-body">
+                            <div class="penguin-head">
+                                <div class="penguin-face">
+                                    <div class="eye left-eye">
+                                        <div class="pupil"></div>
+                                    </div>
+                                    <div class="eye right-eye">
+                                        <div class="pupil"></div>
+                                    </div>
+                                    <div class="beak"></div>
+                                </div>
+                            </div>
+                            <div class="penguin-belly"></div>
+                            <div class="wing left-wing"></div>
+                            <div class="wing right-wing"></div>
+                            <div class="foot left-foot"></div>
+                            <div class="foot right-foot"></div>
+                        </div>
+                    </div>
+                    <div class="penguin-shadow"></div>
+                </div>
+                <div class="penguin-name">Meet Hiusi! 🐧</div>
+            </div>
+
+            <!-- Floating Icons -->
+            <div class="floating-icons">
+                <div class="float-icon" data-speed="2">📚</div>
+                <div class="float-icon" data-speed="3">🧮</div>
+                <div class="float-icon" data-speed="2.5">🎨</div>
+                <div class="float-icon" data-speed="3.5">🎵</div>
+                <div class="float-icon" data-speed="2">⚽</div>
+                <div class="float-icon" data-speed="3">👥</div>
+                <div class="float-icon" data-speed="2.5">🧘</div>
+                <div class="float-icon" data-speed="3.5">🌿</div>
+            </div>
+
+            <!-- Form Card -->
+            <div class="form-card">
+                <h2>Start Your Journey of Discovery</h2>
+                <p class="form-subtitle">Discover your unique strengths with Hiusi</p>
+                
+                <form id="user-form">
+                    <div class="form-group">
+                        <label for="name">
+                            <span class="label-icon">👤</span>
+                            Your Name
+                        </label>
+                        <input type="text" id="name" name="name" required placeholder="Enter your name" autocomplete="name">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="age">
+                                <span class="label-icon">🎂</span>
+                                Age
+                            </label>
+                            <input type="number" id="age" name="age" required placeholder="Age" min="5" max="100">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="gender">
+                                <span class="label-icon">⚧</span>
+                                Gender
+                            </label>
+                            <select id="gender" name="gender" required>
+                                <option value="">Select</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                                <option value="prefer-not-to-say">Prefer not to say</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">
+                            <span class="label-icon">📧</span>
+                            Email Address
+                        </label>
+                        <input type="email" id="email" name="email" required placeholder="your.email@example.com" autocomplete="email">
+                    </div>
+
+                    <button type="submit" class="btn-primary">
+                        <span class="btn-text">Start Your Adventure</span>
+                        <span class="btn-icon">🚀</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Features Section -->
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">⏱️</div>
+                    <h3>10 Minutes</h3>
+                    <p>Quick & engaging tests</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>8 Intelligences</h3>
+                    <p>Based on Howard Gardner's theory</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⭐</div>
+                    <h3>Your Superpowers</h3>
+                    <p>Discover your unique strengths</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/welcome.js') }}"></script>
+</body>
+</html>

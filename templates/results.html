@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zen Test - Your Superpowers!</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/results.css') }}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body class="results-page">
+    <canvas id="confetti-canvas"></canvas>
+    
+    <div class="results-container">
+        <!-- Hero Section -->
+        <div class="results-hero">
+            <div class="celebration-text">
+                <h1 class="results-title">🎉 Congratulations! 🎉</h1>
+                <p class="results-subtitle" id="user-name">Amazing Job!</p>
+            </div>
+
+            <!-- Happy Penguin with Superpowers -->
+            <div class="penguin-celebration">
+                <div class="penguin-super">
+                    <div class="power-aura"></div>
+                    <div class="penguin">
+                        <div class="penguin-body">
+                            <div class="penguin-head">
+                                <div class="penguin-face">
+                                    <div class="eye left-eye happy"><div class="pupil"></div></div>
+                                    <div class="eye right-eye happy"><div class="pupil"></div></div>
+                                    <div class="beak happy"></div>
+                                </div>
+                            </div>
+                            <div class="wing left-wing celebrate"></div>
+                            <div class="wing right-wing celebrate"></div>
+                        </div>
+                    </div>
+                    <div class="cape"></div>
+                </div>
+                <div class="power-badges">
+                    <div class="floating-badge" style="--delay: 0s;">⭐</div>
+                    <div class="floating-badge" style="--delay: 0.2s;">✨</div>
+                    <div class="floating-badge" style="--delay: 0.4s;">💫</div>
+                    <div class="floating-badge" style="--delay: 0.6s;">🌟</div>
+                </div>
+            </div>
+
+            <!-- Total Score -->
+            <div class="total-score">
+                <div class="score-label">Your Total Power</div>
+                <div class="score-value" id="total-score">0</div>
+                <div class="score-max">out of <span id="max-score">24</span></div>
+                <div class="star-rating" id="star-rating"></div>
+            </div>
+        </div>
+
+        <!-- Intelligence Breakdown -->
+        <div class="superpowers-section">
+            <h2 class="section-title">Your Superpowers Breakdown</h2>
+            <p class="section-subtitle">Discover your unique strengths!</p>
+
+            <div class="superpowers-grid" id="superpowers-grid">
+                <!-- Will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Insights Section -->
+        <div class="insights-section">
+            <h2 class="section-title">Your Top 3 Strengths</h2>
+            <div class="insights-cards" id="top-strengths">
+                <!-- Will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="results-actions">
+            <button class="btn-primary" onclick="window.location.href='/'">
+                <span>Take Test Again</span>
+                <span class="btn-icon">🔄</span>
+            </button>
+            <button class="btn-secondary" onclick="shareResults()">
+                <span>Share Results</span>
+                <span class="btn-icon">📤</span>
+            </button>
+        </div>
+
+        <!-- Footer Message -->
+        <div class="footer-message">
+            <p>Remember: Every intelligence is valuable! 🌟</p>
+            <p class="small-text">Continue developing all your superpowers!</p>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/results.js') }}"></script>
+</body>
+</html>

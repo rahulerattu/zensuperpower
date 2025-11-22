@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zen Test - In Progress</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/test.css') }}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body class="test-page">
+    <div class="particles-bg"></div>
+    
+    <div class="test-container">
+        <!-- Header -->
+        <div class="test-header">
+            <div class="header-left">
+                <div class="test-icon" id="test-icon">🎯</div>
+                <div class="test-info">
+                    <h2 id="test-title">Loading Test...</h2>
+                    <p id="test-description">Get ready!</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="timer-container">
+                    <svg class="timer-ring" width="80" height="80">
+                        <circle class="timer-circle-bg" cx="40" cy="40" r="35"></circle>
+                        <circle class="timer-circle" cx="40" cy="40" r="35"></circle>
+                    </svg>
+                    <div class="timer-text" id="timer">60</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-section">
+            <div class="progress-info">
+                <span id="progress-text">Test 1 of 8</span>
+                <span id="progress-percent">0%</span>
+            </div>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progress-bar"></div>
+                <div class="progress-glow"></div>
+            </div>
+        </div>
+
+        <!-- Penguin Progress -->
+        <div class="penguin-progress">
+            <div class="penguin-small" id="penguin-avatar">
+                <div class="penguin">
+                    <div class="penguin-body">
+                        <div class="penguin-head">
+                            <div class="penguin-face">
+                                <div class="eye left-eye"><div class="pupil"></div></div>
+                                <div class="eye right-eye"><div class="pupil"></div></div>
+                                <div class="beak"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="power-badge" id="power-badge">
+                <span class="badge-icon">✨</span>
+            </div>
+            <p class="penguin-message" id="penguin-message">Hiusi is ready for adventure!</p>
+        </div>
+
+        <!-- Questions Container -->
+        <div class="questions-wrapper">
+            <div id="questions-container"></div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="test-navigation">
+            <button class="btn-secondary" id="btn-prev" style="display: none;">
+                <span>← Previous</span>
+            </button>
+            <button class="btn-primary" id="btn-next" style="display: none;">
+                <span>Next Challenge</span>
+                <span class="btn-icon">→</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="loading-penguin">
+            <div class="penguin">
+                <div class="penguin-body">
+                    <div class="penguin-head">
+                        <div class="penguin-face">
+                            <div class="eye left-eye"><div class="pupil"></div></div>
+                            <div class="eye right-eye"><div class="pupil"></div></div>
+                            <div class="beak"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <p class="loading-text">Preparing next challenge...</p>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/test.js') }}"></script>
+</body>
+</html>
